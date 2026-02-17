@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Dream Journal</h1>
+<p class="tagline">Log your dreams. Get AI interpretations with Gemma 3.</p>
+
+{% for dream in dreams %}
+<div class="dream-card">
+    <div class="dream-content">{{ dream.content }}</div>
+    {% if dream.interpretation %}
+    <div class="dream-interpretation">✨ {{ dream.interpretation }}</div>
+    {% else %}
+    <div class="no-interpretation">
+        <a href="{{ url_for('interpret', id=dream.id) }}">Generate AI interpretation →</a>
+    </div>
+    {% endif %}
+    <div class="dream-meta">{{ dream.created_at.strftime('%B %d, %Y at %H:%M') if dream.created_at else '' }}</div>
+</div>
+{% else %}
+<p class="tagline">No dreams yet. <a href="{{ url_for('add') }}">Add your first dream</a>.</p>
+{% endfor %}
+{% endblock %}

@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>New Dream</h1>
+<p class="tagline">Describe your dream. We'll interpret it with AI.</p>
+
+<form method="post" action="{{ url_for('add') }}">
+    <textarea name="content" placeholder="I was flying over a purple ocean..." required></textarea>
+    <button type="submit" class="btn btn-primary">Save & Interpret</button>
+</form>
+{% endblock %}
